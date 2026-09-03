@@ -255,6 +255,12 @@ describe("CorsaApiClient", () => {
           .map((item) => item?.id),
       ).toEqual(["t0000000000000001", "t0000000000000001"]);
       expect(
+        client.getPropertyOfType(snapshot.snapshot, project.id, stringType.id, "length")?.name,
+      ).toBe("value");
+      expect(
+        client.isTypeAssignableTo(snapshot.snapshot, project.id, stringType.id, stringType.id),
+      ).toBe(true);
+      expect(
         client.getSymbolAtPosition(snapshot.snapshot, project.id, "/workspace/src/index.ts", 1)
           ?.name,
       ).toBe("value");
@@ -355,6 +361,7 @@ describe("CorsaApiClient", () => {
       );
       expect(nodeType?.id).toBe("t0000000000000001");
       await expect(
+<<<<<<< HEAD
         client.getTypesAtPositionsAsync(
           snapshot.snapshot,
           project.id,
@@ -365,6 +372,13 @@ describe("CorsaApiClient", () => {
         expect.objectContaining({ id: "t0000000000000001" }),
         expect.objectContaining({ id: "t0000000000000001" }),
       ]);
+=======
+        client.getPropertyOfTypeAsync(snapshot.snapshot, project.id, stringType.id, "length"),
+      ).resolves.toEqual(expect.objectContaining({ name: "value" }));
+      await expect(
+        client.isTypeAssignableToAsync(snapshot.snapshot, project.id, stringType.id, stringType.id),
+      ).resolves.toBe(true);
+>>>>>>> 68116b9 (feat(napi): expose getPropertyOfType and isTypeAssignableTo (#478))
       await expect(
         client.getSymbolsAtPositionsAsync(
           snapshot.snapshot,
