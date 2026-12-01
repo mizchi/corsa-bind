@@ -1,0 +1,34 @@
+name: MoonBit bindings
+
+on:
+  pull_request:
+    paths:
+      - "src/bindings/moonbit/**"
+      - ".github/workflows/moonbit-bindings.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/bindings/moonbit/**"
+      - ".github/workflows/moonbit-bindings.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: cargo build --locked -p corsa_ffi
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Check and test the native bindings
+        working-directory: src/bindings/moonbit/corsa_utils
+        env:
+          LD_LIBRARY_PATH: ${{ github.workspace }}/target/debug
+        run: |
+          moon check --target native --deny-warn
+          moon build --target native
+          moon test --target native

@@ -1,0 +1,74 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ubugeeei/corsa_utils"
+
+// Values
+pub fn classify_type_text(String) -> String
+
+pub fn corsa_api_client_call_binary(Int64, String, String) -> Bytes
+
+pub fn corsa_api_client_call_json(Int64, String, String) -> String
+
+pub fn corsa_api_client_close(Int64) -> Bool
+
+pub fn corsa_api_client_free(Int64) -> Unit
+
+pub fn corsa_api_client_get_source_file(Int64, String, String, String) -> Bytes
+
+pub fn corsa_api_client_get_string_type_json(Int64, String, String) -> String
+
+pub fn corsa_api_client_initialize_json(Int64) -> String
+
+pub fn corsa_api_client_parse_config_file_json(Int64, String) -> String
+
+pub fn corsa_api_client_release_handle(Int64, String) -> Bool
+
+pub fn corsa_api_client_spawn(String) -> Int64
+
+pub fn corsa_api_client_type_to_string(Int64, String, String, String, String, Int32) -> String
+
+pub fn corsa_api_client_update_snapshot_json(Int64, String) -> String
+
+pub fn has_unsafe_any_flow(String, String) -> Bool
+
+pub fn is_any_like_type_texts(String) -> Bool
+
+pub fn is_array_like_type_texts(String) -> Bool
+
+pub fn is_bigint_like_type_texts(String) -> Bool
+
+pub fn is_error_like_type_texts(String, String, String) -> Bool
+
+pub fn is_number_like_type_texts(String) -> Bool
+
+pub fn is_promise_like_type_texts(String, String) -> Bool
+
+pub fn is_string_like_type_texts(String) -> Bool
+
+pub fn is_unknown_like_type_texts(String) -> Bool
+
+pub fn is_unsafe_assignment(String, String) -> Bool
+
+pub fn is_unsafe_return(String, String) -> Bool
+
+pub fn take_last_error() -> String
+
+pub fn virtual_document_free(Int64) -> Unit
+
+pub fn virtual_document_splice(Int64, Int32, Int32, Int32, Int32, String) -> Bool
+
+pub fn virtual_document_text(Int64) -> String
+
+pub fn virtual_document_untitled(String, String, String) -> Int64
+
+pub fn virtual_document_version(Int64) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub type CorsaApiClientHandle = Int64
+
+pub type VirtualDocumentHandle = Int64
+
+// Traits
