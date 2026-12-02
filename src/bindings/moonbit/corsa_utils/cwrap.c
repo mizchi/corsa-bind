@@ -1,6 +1,6 @@
 #include <moonbit.h>
 
-#include "../../../c/corsa_ffi/include/corsa_utils.h"
+#include "../../c/corsa_ffi/include/corsa_utils.h"
 
 #include <stdint.h>
 #include <string.h>
